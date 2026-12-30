@@ -1,0 +1,59 @@
+{
+  "nodeTypes": {
+    "b6a5b434008945ab810e61c1723dfd66-1": {
+      "_id": "b6a5b434008945ab810e61c1723dfd66-1",
+      "description": "Evaluates a dynamic JavaScript condition against nodeState, ESVs, and Next-Gen scripting bindings returning true or false.",
+      "displayName": "XPredicate",
+      "errorOutcome": true,
+      "inputs": [],
+      "libraries": [],
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "outputs": [],
+      "properties": {
+        "description": {
+          "defaultValue": "",
+          "description": "Optional note describing the business purpose of this condition.",
+          "multivalued": false,
+          "required": false,
+          "title": "Description / Note",
+          "type": "STRING"
+        },
+        "expression": {
+          "defaultValue": "nodeState.isDefined(\"username\")",
+          "description": "JavaScript condition or function body returning true or false.\nAll Next-Gen scripting bindings are natively in scope (nodeState, openidm, idRepository, cacheManager, httpClient, systemEnv, requestHeaders, requestParameters, requestCookies, callbacks, callbacksBuilder, cookieHelper, properties, logger, action) plus built-in esv(key, defaultVal) helper.\nExamples:\n• nodeState.isDefined(\"username\")\n• esv(\"toggleMfa\") && !nodeState.get(\"skipMfa\")\n• return nodeState.isDefined(\"mail\") && String(nodeState.get(\"mail\")).toLowerCase().indexOf(\"@example.com\") !== -1;",
+          "multivalued": false,
+          "required": true,
+          "title": "JavaScript Predicate / Expression",
+          "type": "STRING"
+        },
+        "logEvaluations": {
+          "defaultValue": false,
+          "description": "When enabled, logs the expression evaluation and result to journey logs.",
+          "multivalued": false,
+          "required": false,
+          "title": "Log Evaluations",
+          "type": "BOOLEAN"
+        },
+        "outcomeOnError": {
+          "defaultValue": "error",
+          "description": "Outcome to select if an evaluation error occurs: 'error' (default) or 'false'.",
+          "multivalued": false,
+          "required": false,
+          "title": "Outcome on Error",
+          "type": "STRING"
+        }
+      },
+      "script": "file://XPredicate.nodeTypes.js",
+      "serviceName": "b6a5b434008945ab810e61c1723dfd66",
+      "tags": [
+        "Decision",
+        "utilities"
+      ],
+      "version": 1
+    }
+  },
+  "meta": null
+}
